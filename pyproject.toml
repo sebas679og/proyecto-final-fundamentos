@@ -1,0 +1,17 @@
+[project]
+name = "proyecto-final"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Sebastian Orjuela Giraldo", email = "sebastian.orjuela80095@ucaldas.edu.co" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+proyecto-final = "proyecto_final:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
