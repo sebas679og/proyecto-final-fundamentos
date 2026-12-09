@@ -19,10 +19,17 @@ class Partido(TypedDict):
 
 
 class DatosPosicion(TypedDict):
-    pj: int
-    pg: int
-    pp: int
-    pts: int
+    partidos_jugados: int
+    partidos_ganados: int
+    partidos_perdidos: int
+    puntos: int
 
 
-FilaTabla: TypeAlias = tuple[str, int, int, int, int, float]
+FilaTabla: TypeAlias = tuple[
+    str,
+    int,
+    int,
+    int,
+    int,
+    float,
+]  # nombre, PJ, PG, PP, puntos, porcentaje
