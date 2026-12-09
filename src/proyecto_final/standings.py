@@ -22,7 +22,12 @@ def calcular_puntos(sets_local: int, sets_visitante: int) -> tuple[int, int]:
 def construir_tabla(equipos: list[Equipo], partidos: list[Partido]) -> list[FilaTabla]:
     """Calcula PJ, PG, PP, puntos y porcentaje de victorias por equipo."""
     tabla: dict[str, DatosPosicion] = {
-        equipo["nombre"]: {"pj": 0, "pg": 0, "pp": 0, "pts": 0}
+        equipo["nombre"]: {
+            "partidos_jugados": 0,
+            "partidos_ganados": 0,
+            "partidos_perdidos": 0,
+            "puntos": 0,
+        }
         for equipo in equipos
     }
 
@@ -34,23 +39,36 @@ def construir_tabla(equipos: list[Equipo], partidos: list[Partido]) -> list[Fila
 
         local: DatosPosicion = tabla[partido["local"]]
         visitante: DatosPosicion = tabla[partido["visitante"]]
-        local["pj"] += 1
-        visitante["pj"] += 1
-        local["pts"] += puntos_local
-        visitante["pts"] += puntos_visitante
+        local["partidos_jugados"] += 1
+        visitante["partidos_jugados"] += 1
+        local["puntos"] += puntos_local
+        visitante["puntos"] += puntos_visitante
 
         if sets_local > sets_visitante:
-            local["pg"] += 1
-            visitante["pp"] += 1
+            local["partidos_ganados"] += 1
+            visitante["partidos_perdidos"] += 1
         else:
-            visitante["pg"] += 1
-            local["pp"] += 1
+            visitante["partidos_ganados"] += 1
+            local["partidos_perdidos"] += 1
 
     filas: list[FilaTabla] = []
     for nombre, datos in tabla.items():
-        porcentaje: float = datos["pg"] / datos["pj"] * 100 if datos["pj"] else 0.0
+        partidos_jugados: int = datos["partidos_jugados"]
+        partidos_ganados: int = datos["partidos_ganados"]
+        porcentaje: float = (
+            partidos_ganados / partidos_jugados * 100
+            if partidos_jugados
+            else 0.0
+        )
         filas.append(
-            (nombre, datos["pj"], datos["pg"], datos["pp"], datos["pts"], porcentaje)
+            (
+                nombre,
+                partidos_jugados,
+                partidos_ganados,
+                datos["partidos_perdidos"],
+                datos["puntos"],
+                porcentaje,
+            )
         )
 
     filas.sort(key=lambda fila: (fila[4], fila[5]), reverse=True)
