@@ -1,8 +1,9 @@
 [project]
 name = "proyecto-final"
 version = "0.1.0"
-description = "Add your description here"
+description = "Aplicación de consola para administrar un campeonato de voleibol"
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "Sebastian Orjuela Giraldo", email = "sebastian.orjuela80095@ucaldas.edu.co" }
 ]
