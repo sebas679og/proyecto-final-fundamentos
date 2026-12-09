@@ -77,7 +77,7 @@ def registrar_resultado(partidos: list[Partido]) -> None:
     for partido in pendientes:
         print("  " + formatear_partido(partido))
 
-    id_partido: int = leer_entero_en_rango("Id del partido: ", 1, 100000)
+    id_partido: int = leer_entero_en_rango("Id del partido: ", 1, len(partidos))
     partido: Partido | None = buscar_partido_pendiente(partidos, id_partido)
     if partido is None:
         print("  Ese partido no existe o ya tiene resultado registrado.")
