@@ -1,7 +1,6 @@
-from typing import Literal, TypeAlias, TypedDict
+from typing import Literal, TypedDict
 
-
-EstadoPartido: TypeAlias = Literal["pendiente", "finalizado"]
+type EstadoPartido = Literal["pendiente", "finalizado"]
 
 
 class Equipo(TypedDict):
@@ -25,7 +24,7 @@ class DatosPosicion(TypedDict):
     puntos: int
 
 
-FilaTabla: TypeAlias = tuple[
+type FilaTabla = tuple[
     str,
     int,
     int,

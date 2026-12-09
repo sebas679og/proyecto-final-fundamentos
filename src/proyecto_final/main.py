@@ -1,8 +1,8 @@
 from .input_utils import leer_entero_en_rango
 from .matches import consultar_partidos, programar_encuentro, registrar_resultado
+from .models import Equipo, Partido
 from .standings import mostrar_resumen, mostrar_tabla
 from .teams import consultar_equipos, modificar_nombre_equipo, registrar_equipo
-from .models import Equipo, Partido
 
 
 def mostrar_menu() -> None:

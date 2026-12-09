@@ -1,4 +1,9 @@
-from .helpers import elegir_equipo, mostrar_lista_equipos, nombre_existe, formatear_partido
+from .helpers import (
+    elegir_equipo,
+    formatear_partido,
+    mostrar_lista_equipos,
+    nombre_existe,
+)
 from .input_utils import leer_decimal_no_negativo, leer_texto
 from .models import Equipo, Partido
 
